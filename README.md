@@ -27,7 +27,7 @@ In the x86-64 architecture, writing to any 32-bit general-purpose register autom
 - **RBP (Base Pointer):** Serves as a fixed reference point for the current stack frame.
 - **CS, DS, SS, ES (Segment Registers):** Legacy segment selectors (Code, Data, Stack, Extra). In 64-bit flat memory mode, CS/DS/SS/ES base addresses are generally ignored (treated as 0) and should not be modified directly.
 
-!(docs/screenshots/registers.png)
+![REGISTERS](docs/screenshots/registers.png)
 
 ## C. Addressing Modes
 
@@ -49,7 +49,7 @@ Since each element in `numbers dq 10, 20, 30, 40, 50` is a 64-bit integer (8 byt
   - `numbers[2]`: `[rbx + rcx*8 + 8]` (where `rcx = 1`) -> `30`
   - `numbers[4]`: `[rbx + 32]` -> `50`
 
-!(docs/screenshots/addressing.png)
+![ADRESSING](docs/screenshots/adressing.png)
 
 ## D. Processor Flags
 
@@ -65,7 +65,7 @@ Since each element in `numbers dq 10, 20, 30, 40, 50` is a 64-bit integer (8 byt
 - **Overflow Flag (OF):** Becomes `1` on `127 + 1` (8-bit) because `127` is the maximum positive signed 8-bit integer (`0x7F`). Adding `1` wraps around to `-128` (`0x80`), changing the sign unexpectedly.
 - **Signed Overflow vs. Unsigned Carry:** `CF` tracks out-of-range conditions for *unsigned* numbers, while `OF` tracks sign errors / out-of-range conditions for *signed* two's complement numbers.
 
-!(docs/screenshots/flags.png)
+![FLAGS](docs/screenshots/flags.png)
 
 ## E. Bitwise Operations
 
@@ -83,7 +83,7 @@ Operands: `bit_a = 0x3C (0011 1100)`, `bit_b = 0x0F (0000 1111)`.
 - **XOR:** Outputs `1` when bits differ (bits 0, 1, 4, and 5 differ).
 - **NOT:** Inverts every bit (`0 -> 1`, `1 -> 0`). Unlike `AND`/`OR`/`XOR`, `NOT` **does not modify processor flags** because it is classified as a one's-complement bit-flipping operation without arithmetic comparison semantics.
 
-!(docs/screenshots/bitwise.png)
+![BITWISE](docs/screenshots/bitwise.png)
 
 ## F. Instructions to Compile and Run
 1. Install **SASM** (SimpleASM) and configure it for **NASM** in **x64** mode.
